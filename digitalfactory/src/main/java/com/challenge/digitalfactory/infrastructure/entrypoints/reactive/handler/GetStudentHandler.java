@@ -1,6 +1,5 @@
 package com.challenge.digitalfactory.infrastructure.entrypoints.reactive.handler;
 
-import com.challenge.digitalfactory.domain.model.Student;
 import com.challenge.digitalfactory.domain.usecase.StudentUseCase;
 import com.challenge.digitalfactory.infrastructure.entrypoints.dto.response.StudentResponse;
 import com.challenge.digitalfactory.util.Constants;
@@ -14,8 +13,6 @@ import org.springframework.web.reactive.function.server.ServerRequest;
 import org.springframework.web.reactive.function.server.ServerResponse;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
-import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
