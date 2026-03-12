@@ -22,6 +22,6 @@ public class DateUtils {
             }
         }
 
-        throw new IllegalArgumentException("Unsupported date format: " + inputDate);
+        throw new IllegalArgumentException(Constants.Logs.UNSUPORTED_FORMAT_DATA + inputDate);
     }
 }

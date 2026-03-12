@@ -3,6 +3,7 @@ package com.challenge.digitalfactory.infrastructure.entrypoints.reactive.handler
 import com.challenge.digitalfactory.domain.model.Student;
 import com.challenge.digitalfactory.domain.usecase.StudentUseCase;
 import com.challenge.digitalfactory.infrastructure.entrypoints.dto.response.StudentResponse;
+import com.challenge.digitalfactory.util.Constants;
 import com.challenge.digitalfactory.util.mapper.StudentMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +42,7 @@ public class GetStudentHandler {
     }
 
     private Mono<ServerResponse> buildErrorResponse(HttpStatus status, Throwable error) {
-        log.error("Error occurred: {}", error.getMessage());
+        log.error(Constants.Logs.ERROR_OCCURRED, error.getMessage());
         return ServerResponse.status(status).bodyValue(error.getMessage());
     }
 }

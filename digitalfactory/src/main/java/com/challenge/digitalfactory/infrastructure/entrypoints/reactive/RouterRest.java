@@ -19,7 +19,7 @@ public class RouterRest {
     public RouterFunction<ServerResponse> routerFunction(CreateStudentHandler createStudentHandler,
                                                          GetStudentHandler getStudentHandler) {
         return route(POST(Constants.Endpoints.STUDENTS), createStudentHandler::saveStudent)
-                .andRoute(GET(Constants.Endpoints.GET_STUDENTS), getStudentHandler::getStudents);
+                .andRoute(GET(Constants.Endpoints.STUDENTS), getStudentHandler::getStudents);
     }
 
 }
