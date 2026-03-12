@@ -5,3 +5,8 @@ spring:
     password: appuser
   application:
     name: digitalfactory
+
+server:
+  reactive:
+    max-request-size: 10MB
+  port: 8080

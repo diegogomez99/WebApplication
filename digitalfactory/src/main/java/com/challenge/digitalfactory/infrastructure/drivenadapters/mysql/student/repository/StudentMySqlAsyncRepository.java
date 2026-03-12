@@ -7,6 +7,6 @@ import reactor.core.publisher.Flux;
 
 @Repository
 public interface StudentMySqlAsyncRepository extends R2dbcRepository<StudentEntity, Long> {
-    Flux<StudentEntity> findAllByName(String name);
+    Flux<StudentEntity> findAllByFirstName(String name);
     Flux<StudentEntity> findAllByActive(Boolean active);
 }

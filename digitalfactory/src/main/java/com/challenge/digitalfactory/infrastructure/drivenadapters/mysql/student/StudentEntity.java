@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Table("STUDENT")
+@Table("student")
 public class StudentEntity {
     @Id
     private Long id;

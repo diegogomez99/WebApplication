@@ -6,6 +6,7 @@ import org.springframework.context.annotation.FilterType;
 
 @Configuration
 @ComponentScan(basePackages = "com.challenge.digitalfactory.domain.usecase",
+               useDefaultFilters = false,
                includeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "^.+UseCase$"))
 public class UseCasesConfig {
 }

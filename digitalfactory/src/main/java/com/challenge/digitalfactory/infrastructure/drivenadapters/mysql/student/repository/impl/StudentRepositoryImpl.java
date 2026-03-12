@@ -8,15 +8,15 @@ import com.challenge.digitalfactory.domain.model.exception.SavingException;
 import com.challenge.digitalfactory.domain.model.gateways.out.StudentRepository;
 import com.challenge.digitalfactory.infrastructure.drivenadapters.mysql.student.repository.StudentMySqlAsyncRepository;
 import com.challenge.digitalfactory.util.mapper.StudentMapper;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
-@RequiredArgsConstructor
-public class StudentMySqlAsyncRepositoryImpl implements StudentRepository {
-    private final StudentMySqlAsyncRepository repository;
+public class StudentRepositoryImpl implements StudentRepository {
+    @Autowired
+    private StudentMySqlAsyncRepository repository;
 
     @Override
     public Mono<Student> save(StudentData student) {
@@ -38,7 +38,7 @@ public class StudentMySqlAsyncRepositoryImpl implements StudentRepository {
 
     @Override
     public Flux<Student> getByFirstName(String firstName) {
-        return repository.findAllByName(firstName)
+        return repository.findAllByFirstName(firstName)
                 .map(StudentMapper.MAPPER::toDomain)
                 .onErrorMap(Exception.class, e -> new GettingException(
                         "Error Getting Students: " + (e.getMessage() == null ? EnumResponses.ERROR_002.getMessage() : e.getMessage()))

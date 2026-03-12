@@ -5,12 +5,12 @@ USE develop;
 CREATE TABLE IF NOT EXISTS student (
   id BIGINT NOT NULL AUTO_INCREMENT,
   first_name VARCHAR(100) NOT NULL,
-  second_name VARCHAR(100) NOT NULL,
+  last_name VARCHAR(100) NOT NULL,
+  phone_number VARCHAR(100) NOT NULL,
   email VARCHAR(255) DEFAULT NULL,
   active BOOLEAN NOT NULL DEFAULT TRUE,
-  birth_date DATE DEFAULT NULL,
-  PRIMARY KEY (id),
-  UNIQUE KEY uk_student_email (email)
+  date_of_birth DATE DEFAULT NULL,
+  PRIMARY KEY (id)
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_0900_ai_ci;
